@@ -20,12 +20,16 @@ def main(fname: str):
             "Stream {}: {} - type {} - uid {} - shape {} in {} segments at {} "
             "(effective {}) Hz"
         )
+        # these header elements are optional, so a file may lack them
+        name, stype, uid = (
+            stream["info"].get(key, [None])[0] for key in ("name", "type", "uid")
+        )
         print(
             msg.format(
                 ix + 1,
-                stream["info"]["name"][0],
-                stream["info"]["type"][0],
-                stream["info"]["uid"][0],
+                name,
+                stype,
+                uid,
                 (int(stream["info"]["channel_count"][0]), len(stream["time_stamps"])),
                 len(stream["info"]["segments"]),
                 stream["info"]["nominal_srate"][0],
